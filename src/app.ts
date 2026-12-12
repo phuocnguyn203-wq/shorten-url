@@ -1,8 +1,9 @@
 import express from "express"
-
+import urlRouter from "./features/urls/url.route.js"
 export default function createApp() {
   const app = express()
-  // middlewares, routes ...
+  app.use(express.json())
+  app.use(urlRouter)
 
   return app
 }
