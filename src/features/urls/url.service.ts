@@ -1,9 +1,10 @@
 import * as urlRepository from "./url.repository.js"
 import { nanoid } from "nanoid"
+import { NotFoundError } from "../../shared/errors.js"
 
 export async function visitUrl(code: string) {
   const url = await urlRepository.findUrlByCode(code)
-  if (url == null) { throw new Error("URL not found") }
+  if (url == null) { throw new NotFoundError("URL not found") }
   await urlRepository.incrementClick(url.id)
   return url.originalUrl
 }
