@@ -9,8 +9,12 @@ export async function visitUrl(code: string) {
   return url.originalUrl
 }
 
-export async function shortenUrl(originalUrl: string) {
+export async function shortenUrl(originalUrl: string, userId: number) {
   const code = nanoid(8)
-  const url = await urlRepository.createUrl(originalUrl, code)
+  const url = await urlRepository.createUrl(originalUrl, code, userId)
   return url.code
+}
+
+export async function getAllUrlsOfUser(userId: number) {
+  return await urlRepository.getAllUrlsByUserId(userId)
 }

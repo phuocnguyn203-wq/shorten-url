@@ -11,8 +11,14 @@ export async function incrementClick(id: number) {
   })
 }
 
-export async function createUrl(originalUrl: string, code: string) {
+export async function createUrl(originalUrl: string, code: string, userId: number) {
   return await prisma.url.create({
-    data: { originalUrl, code }
+    data: { originalUrl, code, userId }
+  })
+}
+
+export async function getAllUrlsByUserId(userId: number) {
+  return await prisma.url.findMany({
+    where: { userId }
   })
 }
