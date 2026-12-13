@@ -1,5 +1,8 @@
 class NotFoundError extends Error {}
-
+class ConflictError extends Error {}
+class UnauthorizedError extends Error {}
 export {
-  NotFoundError
+  NotFoundError,
+  ConflictError,
+  UnauthorizedError
 }

@@ -16,8 +16,20 @@ model Url {
   id          Int      @id @default(autoincrement())
   code        String   @unique
   originalUrl String   @map("original_url")
-  createdAt   DateTime @default(now()) @db.Timestamptz(3) @map("created_at")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
   click       Int      @default(0)
+  userId      Int?     @map("user_id")
+  user        User?    @relation(fields: [userId], references: [id])
 
   @@map("urls")
+  @@index([userId])
+}
+
+model User {
+  id             Int    @id @default(autoincrement())
+  email          String @unique
+  hashedPassword String @map("hashed_password")
+  urls           Url[]
+
+  @@map("users")
 }
