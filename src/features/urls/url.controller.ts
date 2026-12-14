@@ -1,28 +1,17 @@
 import type { Request, Response } from "express"
 import * as urlService from "./url.service.js"
-
-function isHttpUrl(value: string) {
-  try {
-    const url = new URL(value)
-    return ["http:", "https:"].includes(url.protocol)
-  } catch {
-    return false
-  }
-}
-
+import * as urlSchema from "./url.schemas.js"
 export async function createShortUrl(req: Request, res: Response) {
   const userId = res.locals.userId
-  const originalUrl = req.body?.originalUrl
+  const { originalUrl } = urlSchema.OriginalUrl.parse(req.body)
   
-  if (typeof originalUrl !== "string" || !isHttpUrl(originalUrl)) {
-    return res.status(400).json({ message: "URL not valid" })
-  }
   const code = await urlService.shortenUrl(originalUrl, userId)
   return res.status(201).json({ code })
 }
 
 export async function redirectToOriginalUrl(req: Request<{ code: string }>, res: Response) {
   const code = req.params.code
+
   const originalUrl = await urlService.visitUrl(code)
   return res.redirect(originalUrl)
 }
