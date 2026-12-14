@@ -1,4 +1,5 @@
 .env
+.env.docker
 dist/
 !.env.example
 node_modules/

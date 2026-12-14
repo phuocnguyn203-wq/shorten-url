@@ -1,0 +1,12 @@
+services:
+  db:
+    image: postgres:17
+    environment: { POSTGRES_USER: postgres, POSTGRES_PASSWORD: 1234, POSTGRES_DB: my_db }
+    volumes: [pgdata:/var/lib/postgresql/data]
+  app:
+    build: .
+    ports: ["3000:3000"]
+    env_file: .env.docker
+    depends_on: [db]
+volumes:
+  pgdata:
