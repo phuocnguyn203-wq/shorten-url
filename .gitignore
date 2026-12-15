@@ -4,5 +4,6 @@ dist/
 !.env.example
 node_modules/
 /prisma/.../src/generated/prisma
-
+.impeccable
+.playwright-mcp
 /src/generated/prisma

@@ -4,5 +4,7 @@ dist
 .agents
 .claude
 .windsurf
+.impeccable
+.playwright-mcp
 skills-lock.json
 .git

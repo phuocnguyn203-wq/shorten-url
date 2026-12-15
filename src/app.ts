@@ -6,6 +6,7 @@ import errorMiddleware from "./shared/error-handler.js"
 export default function createApp() {
   const app = express()
   app.use(express.json())
+  app.use(express.static("public")) // phải đứng trước urlRouter, vì "/:code" bắt mọi đường dẫn
   app.use(urlRouter)
   app.use("/users", userRouter)
   app.use(errorMiddleware)
