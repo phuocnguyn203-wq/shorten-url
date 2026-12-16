@@ -5,9 +5,13 @@ import errorMiddleware from "./shared/error-handler.js"
 
 import helmet from "helmet"
 
+import { logger } from "./shared/logger.js"
+import { pinoHttp } from "pino-http"
+
 export default function createApp() {
   const app = express()
   app.use(helmet())
+  app.use(pinoHttp({ logger }))
   app.use(express.json())
   app.use(express.static("public")) // phải đứng trước urlRouter, vì "/:code" bắt mọi đường dẫn
   app.set("trust proxy", 1)

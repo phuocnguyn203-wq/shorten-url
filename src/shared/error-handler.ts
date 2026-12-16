@@ -14,6 +14,6 @@ export default function errorMiddleware(err: any, req: Request, res: Response, n
   if (err instanceof z.ZodError) {
     return res.status(400).json(z.flattenError(err).fieldErrors)
   }
-  console.log(err)
+  req.log.error(err)
   return res.status(500).json({ message: "internal error" })
 }
